@@ -9,7 +9,7 @@
 <meta property="og:description" content="Julie et Alexandre ont la joie de vous annoncer la naissance de Roxane.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://roxane-rame-mattsson.org/">
-<meta property="og:image" content="https://roxane-rame-mattsson.org/roxane.png">
+<meta property="og:image" content="https://roxane-rame-mattsson.org/photo.jpg">
 <meta name="theme-color" content="#eceae5">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23e8e6e0'/><rect x='12' y='8' width='76' height='84' fill='%230f2a4a'/><rect x='16' y='12' width='34' height='40' fill='%23c9d3d6'/><rect x='16' y='62' width='68' height='26' fill='%231d466e'/></svg>">
@@ -235,9 +235,9 @@
         <figcaption class="mono" id="capMaman"></figcaption>
       </figure>
       <figure class="exp main">
-        <!-- Drop a file named roxane.png next to index.html: it replaces the placeholder automatically. -->
-        <img src="roxane.png" alt="Roxane"
-             onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Roxane'}))">
+        <!-- Drop a file named roxane.jpg / roxane.jpeg / roxane.png next to index.html: it replaces the placeholder automatically. -->
+        <img src="roxane.jpg" alt="Roxane" data-alt="roxane.jpeg roxane.png"
+             onerror="const n=(this.dataset.alt||'').split(' ').filter(Boolean); if(n.length){this.dataset.alt=n.slice(1).join(' '); this.src=n[0];} else this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Roxane'}))">
         <figcaption class="mono" id="capBaby"></figcaption>
       </figure>
       <figure class="exp side r">
