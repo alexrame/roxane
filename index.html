@@ -121,10 +121,9 @@
     filter: url(#cyanotype) contrast(1.06) brightness(1.02);
   }
   .exp .ph { background: linear-gradient(180deg, #7f9bb2, #45698c); filter: none; display: flex; align-items: center; justify-content: center; color: var(--paper); font-style: italic; font-weight: 300; font-size: clamp(22px, 6.5vw, 42px); letter-spacing: -.01em; }
-  .exp.side img { aspect-ratio: 3 / 4; }
+  .exp.side img { aspect-ratio: 3 / 4; object-position: 50% 30%; }
   .exp.main img, .exp.main .ph { aspect-ratio: 4 / 5; }
   .exp.side { width: 82%; opacity: .9; }
-  .exp.side figcaption { font-size: 9px; letter-spacing: .18em; margin-top: 6px; }
   .exp.l { justify-self: end; align-self: end; margin-bottom: 12%; }
   .exp.r { justify-self: start; align-self: start; margin-top: 8%; }
   .exp.main { z-index: 2; box-shadow: 0 10px 24px rgba(30, 60, 100, .12); }
@@ -230,19 +229,15 @@
   <section class="s2 reveal">
     <div class="blk shade"></div>
     <div class="exposures">
-      <figure class="exp side l">
-        <img src="maman.jpg" alt="Julie">
-        <figcaption class="mono" id="capMaman"></figcaption>
-      </figure>
+      <div class="exp-spacer" aria-hidden="true"></div>
       <figure class="exp main">
-        <!-- Drop a file named roxane.jpg / roxane.jpeg / roxane.png next to index.html: it replaces the placeholder automatically. -->
-        <img src="roxane.jpg" alt="Roxane" data-alt="roxane.jpeg roxane.png"
-             onerror="const n=(this.dataset.alt||'').split(' ').filter(Boolean); if(n.length){this.dataset.alt=n.slice(1).join(' '); this.src=n[0];} else this.replaceWith(Object.assign(document.createElement('div'),{className:'ph',textContent:'Roxane'}))">
+        <!-- Drop roxane.(jpg|jpeg|png|webp|avif|gif|heic) next to index.html: it replaces the placeholder automatically. -->
+        <img data-base="roxane" data-placeholder="Roxane" alt="Roxane">
         <figcaption class="mono" id="capBaby"></figcaption>
       </figure>
       <figure class="exp side r">
-        <img src="papa.jpg" alt="Alexandre">
-        <figcaption class="mono" id="capPapa"></figcaption>
+        <!-- Drop parents.(jpg|jpeg|png|webp|avif|gif|heic) next to index.html. Hidden if absent. -->
+        <img data-base="parents" alt="Julie et Alexandre">
       </figure>
     </div>
   </section>
@@ -348,13 +343,26 @@
   $("surname").textContent = BABY.lastName;
   $("kicker").innerHTML = `${BABY.place}<br>${BABY.year}`;
   $("tagline").innerHTML = BABY.tagline;
-  $("capPapa").textContent = BABY.father;
   $("capBaby").textContent = BABY.firstName;
-  $("capMaman").textContent = BABY.mother;
   $("fullname").textContent = BABY.fullName;
   $("fullsurname").textContent = BABY.lastName;
   $("message").textContent = BABY.message;
   $("sign").textContent = parents;
+
+  // Load <img data-base="name">: tries every common extension (GitHub Pages is case-sensitive).
+  const EXTS = ["jpg", "jpeg", "png", "webp", "avif", "gif", "heic", "JPG", "JPEG", "PNG", "HEIC"];
+  document.querySelectorAll("img[data-base]").forEach((img) => {
+    let i = 0;
+    const next = () => {
+      if (i < EXTS.length) { img.src = `${img.dataset.base}.${EXTS[i++]}`; return; }
+      img.onerror = null;
+      const ph = img.dataset.placeholder;
+      if (ph) img.replaceWith(Object.assign(document.createElement("div"), { className: "ph", textContent: ph }));
+      else img.closest("figure").style.visibility = "hidden";
+    };
+    img.onerror = next;
+    next();
+  });
 
   // Slow fade-in as sections reach the viewport
   const io = new IntersectionObserver((es) => es.forEach((e) => e.isIntersecting && e.target.classList.add("in")), { threshold: .12 });
