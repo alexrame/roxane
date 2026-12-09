@@ -161,6 +161,8 @@
   .s5 .content { position: relative; z-index: 2; padding: clamp(40px, 10vw, 64px) clamp(18px, 6vw, 48px) 64px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
   .s5 .fullname { font-style: italic; font-weight: 300; font-variation-settings: "opsz" 144; font-size: clamp(30px, 8.5vw, 48px); line-height: 1.1; color: #fff; }
   .s5 .fullsurname { margin-top: -12px; color: rgba(240, 245, 248, .8); }
+  .s5 .born { display: flex; align-items: center; gap: 14px; text-align: left; font-style: italic; font-size: clamp(15px, 3.9vw, 18px); line-height: 1.45; color: #f6f8f9; }
+  .s5 .born svg { width: 38px; height: 38px; flex: none; }
   .s5 .message { max-width: 430px; font-size: clamp(15px, 4vw, 18px); line-height: 1.65; color: #f6f8f9; }
   .s5 .sign { font-style: italic; font-size: clamp(18px, 4.6vw, 22px); }
 
@@ -306,6 +308,7 @@
     <div class="content">
       <p class="fullname" id="fullname"></p>
       <p class="fullsurname mono" id="fullsurname"></p>
+      <p class="born" id="born"></p>
       <p class="message" id="message"></p>
       <p class="sign" id="sign"></p>
       <button class="play" id="play" type="button" aria-label="Écouter Roxanne de The Police">
@@ -331,17 +334,26 @@
     father:    "Alexandre",
     place:     "Paris",            // TODO if different
     year:      "2026",
+    birthDate: "9 décembre 2026",
+    moonNote:  "un jour de nouvelle lune",
     tagline:   "Roxane, de l’ancien persan <i>Raokhshna</i>,<br>signifie « <b>aube lumineuse</b> ».",
     message:   "Roxane est enfin arrivée! Merci pour tous vos messages — nous avons hâte qu'elle vous rencontre.",
   };
   /* ========================================================= */
 
   const $ = (id) => document.getElementById(id);
+  // New moon: the dark disc, only its edge catching a little light
+  const MOON = `<svg viewBox="0 0 40 40" aria-hidden="true">
+    <circle cx="20" cy="20" r="15" fill="#3f6990"/>
+    <circle cx="20" cy="20" r="15" fill="none" stroke="rgba(246,248,249,.75)" stroke-width="1"/>
+    <path d="M9 30 A15 15 0 0 0 31 30" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".55"/>
+  </svg>`;
   const parents = `${BABY.mother} et ${BABY.father}`;
   $("intro").textContent = `${parents} ont la joie de vous annoncer la naissance de`;
   $("name").innerHTML = [...BABY.firstName].map((c, i) => `<span style="--i:${i}">${c}</span>`).join("");
   $("surname").textContent = BABY.lastName;
-  $("kicker").innerHTML = `${BABY.place}<br>${BABY.year}`;
+  $("kicker").innerHTML = `${BABY.place}<br>${BABY.birthDate}`;
+  $("born").innerHTML = `${MOON}<span>Née le ${BABY.birthDate},<br>${BABY.moonNote}.</span>`;
   $("tagline").innerHTML = BABY.tagline;
   $("capBaby").textContent = BABY.firstName;
   $("fullname").textContent = BABY.fullName;
